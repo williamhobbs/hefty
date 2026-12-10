@@ -47,7 +47,8 @@ cams = [
 ]
 doc = [
     "hefty[cams,dynamical]",
-    "sphinx==8.1.3",
+    "sphinx == 8.1.3",
+    "pydata-sphinx-theme == 0.15.4"
 ]
 all = ["hefty[cams,dynamical,doc]"]
 
