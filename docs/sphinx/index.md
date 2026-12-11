@@ -36,7 +36,7 @@ A possible example attribution and citation for the CAMS version of IFS:
 
 
 ## References
-This project uses several Python packages, including pvlib, an open-source solar PV modeling package [1, 2], and Herbie [3, 4], a package for accessing weather forecast data from NOAA. `pv_model.py` (with the `model_pv_power()` function used here) comes from [5] which leverages some functions from [6]. 
+This project uses several Python packages, including pvlib, an open-source solar PV modeling package [1, 2], and Herbie [3, 4], a package for accessing weather forecast data from NOAA. {py:mod}`hefty.pv_model` (with the {py:func}`hefty.pv_model.model_pv_power` function used here) comes from [5] which leverages some functions from [6]. 
 
 ```{image} figures/pvlib_powered_logo_horiz.png
 :alt: pvlib_powered_logo_horiz.png
@@ -44,11 +44,11 @@ This project uses several Python packages, including pvlib, an open-source solar
 ```
 
 [1] Anderson, K., Hansen, C., Holmgren, W., Jensen, A., Mikofski, M., and Driesse, A. “pvlib python: 2023 project update.” Journal of Open Source Software, 8(92), 5994, (2023). [DOI: 10.21105/joss.05994](http://dx.doi.org/10.21105/joss.05994). \
-[2] https://github.com/pvlib/pvlib-python \
-[3] Blaylock, B. K. (2025). Herbie: Retrieve Numerical Weather Prediction Model Data (Version 2025.3.1) [Computer software]. https://doi.org/10.5281/zenodo.4567540 \
-[4] https://github.com/blaylockbk/Herbie \
-[5] https://github.com/williamhobbs/pv-system-model \
-[6] Hobbs, W., Anderson, K., Mikofski, M., and Ghiz, M. "An approach to modeling linear and non-linear self-shading losses with pvlib." 2024 PV Performance Modeling Collaborative (PVPMC). https://github.com/williamhobbs/2024_pvpmc_self_shade
+[2] [https://github.com/pvlib/pvlib-python](https://github.com/pvlib/pvlib-python) \
+[3] Blaylock, B. K. (2025). Herbie: Retrieve Numerical Weather Prediction Model Data (Version 2025.3.1) [Computer software]. [DOI: 10.5281/zenodo.4567540](https://doi.org/10.5281/zenodo.4567540) \
+[4] [https://github.com/blaylockbk/Herbie](https://github.com/blaylockbk/Herbie) \
+[5] [https://github.com/williamhobbs/pv-system-model](https://github.com/williamhobbs/pv-system-model) \
+[6] Hobbs, W., Anderson, K., Mikofski, M., and Ghiz, M. "An approach to modeling linear and non-linear self-shading losses with pvlib." 2024 PV Performance Modeling Collaborative (PVPMC). [https://github.com/williamhobbs/2024_pvpmc_self_shade](https://github.com/williamhobbs/2024_pvpmc_self_shade)
 
 ```{toctree}
 :maxdepth: 2
