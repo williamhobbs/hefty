@@ -11,3 +11,4 @@ test*.ipynb
 # generated documentation
 docs/sphinx/_build/*
 docs/sphinx/generated/*
+docs/sphinx/*/generated/*

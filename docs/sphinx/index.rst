@@ -29,14 +29,8 @@ The `custom.py`_ module is intended to help with getting forecasts of "custom" w
 
 .. _CAMS example notebook: examples/cams_example.ipynb
 
-Contents
---------
-
 .. toctree::
-   :maxdepth: 1
-   :caption: API Reference
+   :maxdepth: 2
+   :hidden:
 
-   utilities
-   solar
-   pv_model
-   wind
+   reference/index

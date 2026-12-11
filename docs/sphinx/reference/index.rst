@@ -1,0 +1,13 @@
+.. currentmodule:: hefty
+
+================
+API Reference
+================
+
+.. toctree::
+   :maxdepth: 2
+
+   utilities
+   solar
+   pv_model
+   wind
