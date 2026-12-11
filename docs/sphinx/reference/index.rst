@@ -11,3 +11,4 @@ API Reference
    solar
    pv_model
    wind
+   custom
