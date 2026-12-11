@@ -4,7 +4,7 @@
 version: 2
 
 sphinx:
-  configuration: docs/sphinx/source/conf.py
+  configuration: docs/sphinx/conf.py
   fail_on_warning: true
 
 build:
