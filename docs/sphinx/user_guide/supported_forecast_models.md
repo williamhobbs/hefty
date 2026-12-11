@@ -1,3 +1,4 @@
+(supported_forecast_models)=
 # Supported forecast models
 
 The solar, wind, and datetime helper functions use these model names in the

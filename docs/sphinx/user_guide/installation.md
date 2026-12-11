@@ -1,3 +1,4 @@
+(installation)=
 # Installation
 
 A virtual environment is strongly recommended. You can install from PyPi with:

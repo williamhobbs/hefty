@@ -1,4 +1,5 @@
 .. currentmodule:: hefty
+.. _user_guide:
 
 ================
 User Guide

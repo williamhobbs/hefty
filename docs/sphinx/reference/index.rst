@@ -1,4 +1,5 @@
 .. currentmodule:: hefty
+.. _reference:
 
 ================
 API Reference
