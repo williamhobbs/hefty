@@ -160,7 +160,7 @@ def get_solar_forecast(latitude, longitude, init_date, run_length,
     # check if init_date is top of hour
     if init_date != init_date.floor('1h'):
         raise ValueError(f'init_date must be on the hour, e.g., '
-                         f'{init_date.floor('1h')}, not {init_date}. '
+                         f'{init_date.floor("1h")}, not {init_date}. '
                          'Consider using init_date.floor("1h") or '
                          'similar')
     # check decomp for models that don't need it
@@ -235,7 +235,7 @@ def get_solar_forecast(latitude, longitude, init_date, run_length,
         date_str = ts.strftime('%Y-%m-%d')
         time_str = ts.strftime('%H:%M')
         filename = (
-            f'cams.{ts.strftime('%Y%m%d')}.{ts.strftime('%H')}z.'
+            f'cams.{ts.strftime("%Y%m%d")}.{ts.strftime("%H")}z.'
             f'{min(fxx_range):0{3}}.{max(fxx_range):0{3}}.'
             f'{cams_area[0]}N_{cams_area[1]}E_{cams_area[2]}E_{cams_area[3]}N'
             f'.grib'
@@ -882,7 +882,7 @@ def get_solar_forecast_fast(latitude, longitude, init_date, run_length,
     # check if init_date is top of hour
     if init_date != init_date.floor('1h'):
         raise ValueError(f'init_date must be on the hour, e.g., '
-                         f'{init_date.floor('1h')}, not {init_date}. '
+                         f'{init_date.floor("1h")}, not {init_date}. '
                          'Consider using init_date.floor("1h") or '
                          'similar')
     # check decomp for models that don't need it
@@ -1290,7 +1290,7 @@ def get_solar_forecast_ensemble_subset(
     # check if init_date is top of hour
     if init_date != init_date.floor('1h'):
         raise ValueError(f'init_date must be on the hour, e.g., '
-                         f'{init_date.floor('1h')}, not {init_date}. '
+                         f'{init_date.floor("1h")}, not {init_date}. '
                          'Consider using init_date.floor("1h") or '
                          'similar')
 
@@ -1745,7 +1745,7 @@ def get_solar_forecast_ensemble(latitude, longitude, init_date, run_length,
     # check if init_date is top of hour
     if init_date != init_date.floor('1h'):
         raise ValueError(f'init_date must be on the hour, e.g., '
-                         f'{init_date.floor('1h')}, not {init_date}. '
+                         f'{init_date.floor("1h")}, not {init_date}. '
                          'Consider using init_date.floor("1h") or '
                          'similar')
 

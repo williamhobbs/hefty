@@ -7,3 +7,8 @@ test*.ipynb
 *api_key.txt
 .coverage
 .env
+
+# generated documentation
+docs/sphinx/_build/*
+docs/sphinx/generated/*
+docs/sphinx/*/generated/*

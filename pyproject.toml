@@ -45,7 +45,13 @@ dynamical = [
 cams = [
     "cdsapi",
 ]
-all = ["hefty[cams,dynamical]"]
+doc = [
+    "hefty[cams,dynamical]",
+    "sphinx == 8.2.3",
+    "sphinx_book_theme == 1.4.0",
+    "myst-nb==1.1.2",
+]
+all = ["hefty[cams,dynamical,doc]"]
 
 [project.urls]
 Homepage = "https://github.com/williamhobbs/hefty"
