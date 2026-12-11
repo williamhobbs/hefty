@@ -36,7 +36,7 @@ extlinks = {
 
 # html_theme = 'alabaster'
 html_theme = "pydata_sphinx_theme"
-html_static_path = ['_static']
+# html_static_path = ['_static']
 
 # Control the display of class members
 autodoc_member_order = 'bysource'
