@@ -48,7 +48,7 @@ A possible example attribution and citation for the CAMS version of IFS:
 ## References
 This project uses several Python packages, including pvlib, an open-source solar PV modeling package [1, 2], and Herbie [3, 4], a package for accessing weather forecast data from NOAA. {py:mod}`hefty.pv_model` (with the {py:func}`hefty.pv_model.model_pv_power` function used here) comes from [5] which leverages some functions from [6]. 
 
-```{image} figures/pvlib_powered_logo_horiz.png
+```{image} _images/pvlib_powered_logo_horiz.png
 :alt: pvlib_powered_logo_horiz.png
 :width: 200px
 ```

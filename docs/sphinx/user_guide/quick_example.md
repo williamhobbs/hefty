@@ -23,7 +23,7 @@ resource_data[
 
 with this output:
 
-```{image} ../figures/output.png
+```{image} ../_images/output.png
 :alt: example output plot
 :width: 500px
 :align: left

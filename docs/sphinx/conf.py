@@ -49,10 +49,18 @@ html_theme_options = {
     "show_prev_next": False,  # disable next/previous links
     "show_nav_level": 1,       # Levels expanded by default (default is 1)
     "navigation_depth": 2,     # Max depth shown in sidebar (default is 4)
+    "logo": {
+        "image_light": "_images/hefty_logo_light_transparent_rev2.png",
+        "image_dark": "_images/hefty_logo_dark_transparent_rev2.png",
+    }
 }
 
 # html_theme = 'sphinx_rtd_theme'
 # html_static_path = ['_static']
+
+# The name of an image file (relative to this directory) to place at the top
+# of the sidebar.
+# html_logo = '_images/hefty_logo_dark_transparent_rev2.png'
 
 html_title = "hefty"
 
