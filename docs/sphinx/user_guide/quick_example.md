@@ -28,3 +28,5 @@ with this output:
 :width: 500px
 :align: left
 ```
+
+> Note: hefty defaults to **center (midpoint) of interval timestamps for outputs**, which is why we used the `drawstyle='steps-mid'` option when plotting.

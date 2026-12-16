@@ -1,3 +1,5 @@
+<img src="docs/sphinx/_images/hefty_logo_white_rev3.png" width="400"/>
+
 # hefty
 Some (relatively) lightweight short-term **e**nergy **f**orecasting **t**ools for solar, wind, and load.
 
@@ -69,6 +71,8 @@ resource_data[
 with this output:
 
 <img src="images/output.png" width="500"/>
+
+> Note that hefty defaults to center (midpoint) of interval timestamps for outputs, which is why we used the `drawstyle='steps-mid'` option when plotting.
 
 <!-- Here's a wind resource forecast:
 

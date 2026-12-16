@@ -77,7 +77,9 @@ def get_custom_forecast(latitude, longitude, init_date, run_length,
     Returns
     -------
     data : pandas.DataFrane
-        timeseries forecasted weather data
+        Timeseries forecasted weather data. The index is the time at the
+        center (midpoint) of the interval, unless ``hrrr_hour_middle`` is
+        ``False``.
 
     References
     ----------
