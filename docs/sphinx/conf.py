@@ -50,8 +50,8 @@ html_theme_options = {
     "show_nav_level": 1,       # Levels expanded by default (default is 1)
     "navigation_depth": 2,     # Max depth shown in sidebar (default is 4)
     "logo": {
-        "image_light": "_images/hefty_logo_light_transparent_rev2.png",
-        "image_dark": "_images/hefty_logo_dark_transparent_rev2.png",
+        "image_light": "_images/hefty_logo_light_transparent.png",
+        "image_dark": "_images/hefty_logo_dark_transparent.png",
     }
 }
 
