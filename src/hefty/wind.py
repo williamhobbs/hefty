@@ -86,7 +86,8 @@ def get_wind_forecast(latitude, longitude, init_date, run_length,
     Returns
     -------
     data : pandas.DataFrane
-        timeseries forecasted wind resource data
+        Timeseries forecasted wind resource data. The index is the time at the
+        center (midpoint) of the interval.
 
     References
     ----------

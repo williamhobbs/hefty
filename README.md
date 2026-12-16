@@ -70,6 +70,8 @@ with this output:
 
 <img src="images/output.png" width="500"/>
 
+> Note that hefty defaults to center (midpoint) of interval timestamps for outputs, which is why we used the `drawstyle='steps-mid'` option when plotting.
+
 <!-- Here's a wind resource forecast:
 
 ```python

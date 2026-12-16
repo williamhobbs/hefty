@@ -117,7 +117,9 @@ def get_solar_forecast(latitude, longitude, init_date, run_length,
     Returns
     -------
     data : pandas.DataFrane
-        timeseries forecasted solar resource data
+        Timeseries forecasted solar resource data. The index is the time at
+        the center (midpoint) of the interval, unless ``hrrr_hour_middle`` is
+        ``False``.
 
     References
     ----------
@@ -839,7 +841,9 @@ def get_solar_forecast_fast(latitude, longitude, init_date, run_length,
     Returns
     -------
     data : pandas.DataFrane
-        timeseries forecasted solar resource data
+        Timeseries forecasted solar resource data. The index is the time at
+        the center (midpoint) of the interval, unless ``hrrr_hour_middle`` is
+        ``False``.
 
     References
     ----------
@@ -1247,7 +1251,8 @@ def get_solar_forecast_ensemble_subset(
     Returns
     -------
     data : pandas.DataFrane
-        timeseries forecasted solar resource data
+        Timeseries forecasted solar resource data. The index is the time at
+        the center (midpoint) of the interval.
 
     References
     ----------
@@ -1695,7 +1700,8 @@ def get_solar_forecast_ensemble(latitude, longitude, init_date, run_length,
     Returns
     -------
     data : pandas.DataFrane
-        timeseries forecasted solar resource data
+        Timeseries forecasted solar resource data. The index is the time at
+        the center (midpoint) of the interval.
 
     References
     ----------

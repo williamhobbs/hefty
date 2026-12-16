@@ -114,7 +114,8 @@ def model_pv_power(
     ----------
     resource_data : pandas.DataFrame
         timeseries weather/resource data with the same format as is returned by
-        pvlib.iotools.get* functions
+        pvlib.iotools.get* functions. Index times should represent the center
+        (midpoint) of intervals.
         [long list of additional arguments defining a plant based on [1]_]
     surface_tilt_timeseries : pandas.DataFrame
         (optional) custom timeseries of the angle between the panel surface and
