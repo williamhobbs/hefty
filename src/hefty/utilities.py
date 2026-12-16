@@ -43,23 +43,23 @@ def get_fcast_definition(model='gfs'):
     eachother. The keys are:
 
     - ``'start_date'``: date string, e.g., ``'2023-01-18 00:00'``, when the
-    schedule was first available.
+      schedule was first available.
     - ``'end_hour'``: integer, e.g., ``144``, for the last forecast hour in
-    the schedule.
+      the schedule.
     - ``'interval'``: number of hours in each interval of the schedule, e.g.,
-    ``3`` for a schedule with 3h steps.
+      ``3`` for a schedule with 3h steps.
     - ``'first_cycle'``: integer hour of the day for the first cycle when the
-    schedule variation of the model runs, e.g., ``0`` for a model that first
-    initializes as 00z.
+      schedule variation of the model runs, e.g., ``0`` for a model that first
+      initializes as 00z.
     - ``'update_period'``: number of hours between cycles for the schdeule,
-    e.g., ``12`` for 12 hour updates.
+      e.g., ``12`` for 12 hour updates.
     - ``'delay_intercept'``: intercept of a fit between forecast delivery
-    delay in minutes and the forecast hour, e.g., ``515`` minutes.
+      delay in minutes and the forecast hour, e.g., ``515`` minutes.
     - ``'delay_slope'``: slope of a fit between forecast delivery delay in
-    minutes and the forecast hour, e.g., ``0.02`` for a model schedule that
-    delivers one  forecast hours per 0.02 minues (50 hours per minute).
+      minutes and the forecast hour, e.g., ``0.02`` for a model schedule that
+      delivers one  forecast hours per 0.02 minues (50 hours per minute).
     - ``'product'``: string representing the model product for the schedule,
-    e.g., ``'oper'`` for ECMWF IFS 'oper' schedule.
+      e.g., ``'oper'`` for ECMWF IFS 'oper' schedule.
 
     """
 

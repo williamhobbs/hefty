@@ -115,7 +115,7 @@ def model_pv_power(
     resource_data : pandas.DataFrame
         timeseries weather/resource data with the same format as is returned by
         pvlib.iotools.get* functions
-    [long list of additional arguments defining a plant based on [1]]
+        [long list of additional arguments defining a plant based on [1]_]
     surface_tilt_timeseries : pandas.DataFrame
         (optional) custom timeseries of the angle between the panel surface and
         the earth surface, accounting for panel rotation. [degrees]
@@ -133,7 +133,7 @@ def model_pv_power(
     transient_cell_temp: bool, default False
         If True, apply a 10-minute rolling average to modeled cell temperature.
         This is to account for thermal mass of modules when intervals are less
-        than 10 minutes. Based on [2]. Note that this requires uniform,
+        than 10 minutes. Based on [2]_. Note that this requires uniform,
         monotonic time intervals.
     k: numeric, optional
         Irradiance correction factor, defined in [3]_. Typically positive.
@@ -156,11 +156,11 @@ def model_pv_power(
 
     References
     ----------
-    .. [1] William Hobbs, pv-plant-specification-rev4.csv,
-       https://github.com/williamhobbs/pv-plant-specifications
-    .. [2] EPRI, Jonathan Allen, Improved PV Plant Energy Production Prediction
+    .. [1] `William Hobbs, pv-plant-specification-rev4.csv,
+       <https://github.com/williamhobbs/pv-plant-specifications>`_
+    .. [2] `EPRI, Jonathan Allen, Improved PV Plant Energy Production Prediction
        (Phases 1 and 2), 2022.
-       https://www.epri.com/research/products/000000003002018708
+       <https://www.epri.com/research/products/000000003002018708>`_
     .. [3] B. Marion, "Comparison of Predictive Models for Photovoltaic
        Module Performance," In Proc. 33rd IEEE Photovoltaic Specialists
        Conference (PVSC), San Diego, CA, USA, 2008, pp. 1-6,

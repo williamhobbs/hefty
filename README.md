@@ -15,18 +15,10 @@ The [custom.py](src/hefty/custom.py) module is intended to help with getting for
 
 _*CAMS IFS is only available via `hefty.solar.get_solar_forecast()`, and it requires `cdsapi` to be installed and the user needs an API key (see https://ads.atmosphere.copernicus.eu/how-to-api and the [CAMS example notebook](examples/cams_example.ipynb))._
 
-## Contents
-- [Installation](#installation) - getting started
-- [Quick example](#quick-examples) - a basic example of what hefty can do
-- [Example notebooks](#example-notebooks) - overview of the provided Jupyter notebook examples
-- [Supported forecast models](#supported-forecast-models) - description of NWP/MLWP models in hefty
-- [Handling dates and times](#handling-dates-and-times) - dates/times are comlicated with forecasting
-- [Local disk space](#local-disk-space) - downloads via hefty can use up a lot of storage space
-- [Troubleshooting](#troubleshooting) - common issues and possible solutions
-- [Data attribution](#data-attribution) - for using ECMWF data in particular
-- [References](#references)
+## Documentation
 
----
+Full documentation for hefty can be found at [hefty.readthedocs.io](https://hefty.readthedocs.io), including more details on available forecast models, troubleshooting, and more.
+
 ## Installation
 
 A virtual environment is strongly recommended. You can install from PyPi with:
@@ -118,149 +110,6 @@ The [examples](examples) folder contains several example Jupyter notebooks.
 - [subhourly_output_interval.ipynb](examples/subhourly_output_interval.ipynb): An example using `output_interval` less than 60 minutes to show potential benefits of sub-hourly interpolation.
 
 \* https://github.com/wind-python/windpowerlib/
-
-## Supported forecast models
-
-The solar, wind, and datetime helper functions use these model names in the
-`model` argument. The forecast span is the forecast-hour range available from
-compatible model cycles. In general, `run_length + lead_time_to_start` must
-fit inside the listed span for the selected cycle. Use
-`adjust_forecast_datetimes()` to select an initialization time and lead-time
-combination that satisfies cycle-specific limits. Note that these forecast model schedules/features can change over time, and the `get_fcast_definition` function in `hefty.utilities` is intended to record these changes.
-
->Note that [dynamical.org](https://dynamical.org) (when using `priority='dynamical'`) does not currently have all initialization times and historical data for all models, and `get_fcast_definition` and `adjust_forecast_datetimes()` do not yet account for this. See [dynamical_example.ipynb](examples/dynamical_example.ipynb), the table in [Issue #64](https://github.com/williamhobbs/hefty/issues/64#issuecomment-4939703931), and https://dynamical.org/catalog/ for more info.
-
-| Model | Forecast type | Function support | Cycles | Available forecast span | Forecast-hour steps |
-| --- | --- | --- | --- | --- | --- |
-| `hrrr` | NOAA HRRR deterministic NWP | Solar, wind | Hourly; `00z`, `06z`, `12z`, and `18z` have extended range | `0`-`18` h; extended cycles: `0`-`48` h | 1 h |
-| `gfs` | NOAA GFS deterministic NWP | Solar, wind | `00z`, `06z`, `12z`, `18z` | `0`-`120` h, then `123`-`384` h | 1 h through `120` h, then 3 h |
-| `gefs` | NOAA GEFS ensemble NWP | Solar, wind, solar ensemble | `00z`, `06z`, `12z`, `18z` | `0`-`384` h. Solar uses 0.25 degree data through `240` h when available and 0.5 degree data beyond that. | 3 h |
-| `ifs` | ECMWF IFS deterministic NWP | Solar, wind | `00z`, `06z`, `12z`, `18z`; `00z` and `12z` have extended range | `0`-`144` h; extended cycles: `150`-`360` h | 3 h through `144` h, then 6 h |
-| `aifs` | ECMWF AIFS deterministic MLWP | Solar, wind | `00z`, `06z`, `12z`, `18z` | `0`-`360` h | 6 h |
-| `cams` | ECMWF CAMS IFS composition forecast | Solar only via `get_solar_forecast` | `00z`, `12z` | `0`-`120` h. Requires `cdsapi` and a CDS API key. | 1 h |
-| `ifs_ens` | ECMWF IFS ensemble NWP | Solar ensemble | `00z`, `06z`, `12z`, `18z`; `00z` and `12z` have extended range | `0`-`144` h; extended cycles: `150`-`360` h | 3 h through `144` h, then 6 h |
-| `aifs_ens` | ECMWF AIFS ensemble MLWP | Solar ensemble | `00z`, `06z`, `12z`, `18z`; `00z` and `12z` have extended range | `00z` and `12z`: `0`-`360` h; `06z` and `18z`: `0`-`144` h | 6 h |
-
-For ensemble forecasts, `get_solar_forecast_ensemble()` supports `ifs_ens`,
-`aifs_ens`, and `gefs`. `get_solar_forecast_ensemble_subset()` currently
-supports `ifs_ens` only.
-
-Custom forecasts use the `period`, `product`, and `search_str` arguments
-passed to `get_custom_forecast()`, rather than the model-specific
-forecast-hour formatter used by the solar and wind tools.
-
-## Handling dates and times
-
-Handling dates and times can get a bit complicated when it comes to forecasts. hefty tries to match conventions used in the Solar Forecast Arbiter (https://forecastarbiter.epri.com/definitions/), such as "_lead time to start_" and "_run length_". However, the Arbiter uses the term "_issue time_" to represent the time that a forecast is issued/delivered, but that time is not necessarily directly relevant to NWP/MLWP outputs.
-
-NWP/MLWP models typically have an **initialization time** (a.k.a. initialization date or datetime), which is (roughly) when the model started running, but the models can take many minutes to several hours to run and have output files posted online where hefty can access them. 
-
-As a simplified example, assume a model:
-- initialized at 00Z (midnight UTC) and 06Z, like GFS, GEFS, and IFS
-- has 3 hour native interval length (like GEFS and IFS)
-- and there's a 4.5 hour total delay in delivering outputs.
-
-See the diagram below. If the current time is 07:00 UTC, and you want a forecast that covers 10:00 to 13:00 UTC, that's a desired lead time of 3 hr and a desired run length of 3 hours. Because the 06Z initialization time model run outputs will not be available until after 10:30, you will need to use the 00Z model outputs. And to get forecasted values that cover hours beginning 10:00-12:00 UTC, hefty will need to access the 9-, 12-, and 15-hour ahead outputs (labeled `f09`-`f15` below) from the 00Z forecast, which will be interpolated to hourly and will include the hours of interest.  
-
-```
-                                                 Current time
-                                                      |
-                                                      ↓----lead time---→|====run length===|
-            |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 
-Hour (UTC): 00    01    02    03    04    05    06    07    08    09    10    11    12    13    14    15
-            |XXXXXXXX 00z delay XXXXXXX|        |
-            |f00--------------|f03--------------|f06--------------|f09--------------|f12--------------|f15
-            |         00z NWP forecast          |         
-            |                                   |
-            00z init_date                       |XXXXXXXX 06z delay XXXXXXX|
-                                                |f00--------------|f03--------------|f06--------------|f09
-                                                |         06z NWP forecast
-                                                |
-                                                06z init_date         
-```
-
-To help with this, hefty includes a helper function in `hefty.utilities` called `adjust_forecast_datetimes`. Here's an example, similar to the illustration above, using GEFS:
-
-```python
-from hefty.utilities import adjust_forecast_datetimes
-
-init_date, run_length, lead_time_to_start = adjust_forecast_datetimes(
-    available_date='2026-04-23 07:00+00:00',
-    run_length_needed=3,
-    lead_time_to_start_needed=3,
-    model='gefs'
-)
-
-print(f'init_date: {init_date}')
-print(f'run_length: {run_length}')
-print(f'lead_time_to_start: {lead_time_to_start}')
-```
- with output
-
- ```
-init_date: 2026-04-23 00:00:00+00:00
-run_length: 6
-lead_time_to_start: 9
- ```
-Those outputs could then be directly passed as inputs to `hefty.solar.get_solar_forecast`. 
-
-Model delays are more than just a fixed time: they can vary by lead time and by cycle time. And some cycles have different total run lengths and interval size for some models. `adjust_forecast_datetimes` adjusts for all of this for you.
-
-Delays calculated in `adjust_forecast_datetimes` are based on experiments in this notebook [docs/forecast_model_delays.ipynb](docs/forecast_model_delays.ipynb) (or see this markdown version, [docs/forecast_model_delays.md](docs/forecast_model_delays.md)), documentation published by ECMWF, and this cool dashboard by dynamical.org https://dynamical.org/status/.
-
-## Local disk space
-hefty keeps copies of downloaded grib files on your local storage (unless you use `priority='dynamical'`), using the directory configured by Herbie for storing files. See Herbie documentation here for details https://herbie.readthedocs.io/en/stable/user_guide/configure.html. The default `~\data` folder on Windows is `C:\Users\[username]\data`. 
-
-This can take up several GB of disk space for large datasets, e.g., for IFS Ensemble forecasts. To delete files immediately after processing, use the `remove_gribs=True`. 
-
-## Troubleshooting
-
-### GRIB file issues
-GRIB files can occasionally download with missing/incomplete artifacts. This has been known to cause errors like:
-
-```
-TypeError: objects must be an iterable containing only DataTree(s), Dataset(s), DataArray(s), and dictionaries: ['t2m']
-```
-
-If forecasts contain unexpected missing/incomplete values, try deleting cached GRIB files from your
-Herbie cache. See the Herbie cache configuration docs:
-https://herbie.readthedocs.io/en/stable/user_guide/configure.html. Navigating to the corresponding `~\data` folder, e.g., `C:\Users\[username]\data\ifs\20240605`, and deleting the contents may fix this.
-
-If deleting the cache does not resolve the issue, try downloading the same
-forecast from a different Herbie source, such as Azure, Google, or AWS.
-
-
-### Server issues
-ECMWF IFS/AIFS data have known issues via AWS that can result in 503 SlowDown responses. See https://forum.ecmwf.int/t/503-slowdown-errors-for-requests-to-s3-ecmwf-forecasts/14345, https://github.com/blaylockbk/Herbie/discussions/487. Using `priority='google'` (or `'azure'`) will likely help. 
-
-Conversely, AWS may be more reliable than Google or Azure for NOAA models. 
-
-### Install issues, Python version
-
-If you have problems installing dependencies or get errors related to `eccodes` (e.g., `RuntimeError: Cannot find the ecCodes library`), one possibility is that you are using a version of Python that is not yet fully supported by some dependencies. Among other possibilities, ECMWF appears to sometimes get behind in publishing wheels for all platforms. If you are using one of the latest versions of Python, downgrading to an earlier version that is till in "bugfix" status, or even "security", may fix these issues. 
-
-### Firewall/certificate issues
-If you are using `hefty` behind a firewall, you might run into SLL/certificate issues. Making sure that Python knows where to find valid local certificates might help. _Potential_ solutions include the following, but check with your IT/security resources first:
-
-**Option 1**: Install `pip-system-certs`:
-
-```bash
-pip install pip_system_certs
-```
-
-**Option 2**: Use `certifi` and set environment variables at the beginning of each script/notebook:
-
-```python 
-import certifi
-# Set requests to use the certificates in your current environment
-os.environ['REQUESTS_CA_BUNDLE'] = certifi.where()
-os.environ['CURL_CA_BUNDLE'] = certifi.where()
-```
-
-### Intermittent SSL errors
-In some instances, intermittent SSL errors (`Exception has occured : Processing failed:`... `[SSL: UNEXPECTED_EOF_WHILE_READING]` ...) _might_ be fixed by upgrading urllib3, e.g., `pip install --upgrade urllib3`.
-
-## Data attribution
 ### ECMWF
 If you use models from ECMWF, you may need to include attribution language with the results. 
 
@@ -285,14 +134,9 @@ This project uses several Python packages, including pvlib, an open-source solar
 <img src="images/pvlib_powered_logo_horiz.png" width="200"/>
 
 
-[1] Anderson, K., Hansen, C., Holmgren, W., Jensen, A., Mikofski, M., and Driesse, A. “pvlib python: 2023 project update.” Journal of Open Source Software, 8(92), 5994, (2023). [DOI: 10.21105/joss.05994](http://dx.doi.org/10.21105/joss.05994).
-
-[2] https://github.com/pvlib/pvlib-python
-
-[3] Blaylock, B. K. (2025). Herbie: Retrieve Numerical Weather Prediction Model Data (Version 2025.3.1) [Computer software]. https://doi.org/10.5281/zenodo.4567540
-
-[4] https://github.com/blaylockbk/Herbie
-
-[5] https://github.com/williamhobbs/pv-system-model
-
+[1] Anderson, K., Hansen, C., Holmgren, W., Jensen, A., Mikofski, M., and Driesse, A. “pvlib python: 2023 project update.” Journal of Open Source Software, 8(92), 5994, (2023). [DOI: 10.21105/joss.05994](http://dx.doi.org/10.21105/joss.05994). \
+[2] https://github.com/pvlib/pvlib-python \
+[3] Blaylock, B. K. (2025). Herbie: Retrieve Numerical Weather Prediction Model Data (Version 2025.3.1) [Computer software]. https://doi.org/10.5281/zenodo.4567540 \
+[4] https://github.com/blaylockbk/Herbie \
+[5] https://github.com/williamhobbs/pv-system-model \
 [6] Hobbs, W., Anderson, K., Mikofski, M., and Ghiz, M. "An approach to modeling linear and non-linear self-shading losses with pvlib." 2024 PV Performance Modeling Collaborative (PVPMC). https://github.com/williamhobbs/2024_pvpmc_self_shade
