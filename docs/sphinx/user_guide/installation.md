@@ -15,7 +15,7 @@ pip install hefty[all]
 
 or use `pip install hefty[cams]` or `pip install hefty[dynamical]` for individual dependencies (`cdsapi` for CAMS and `dynamical-catalog` and `cartopy` for dynamical.org). 
 
-> **Note that to access CAMS, you need an API key, see https://ads.atmosphere.copernicus.eu/how-to-api.**
+> **Note that to access CAMS, you need an API key, see [https://ads.atmosphere.copernicus.eu/how-to-api](https://ads.atmosphere.copernicus.eu/how-to-api).**
 
 To run the example Jupyter notebooks, you also need `jupyter`:
 
