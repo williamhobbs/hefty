@@ -1,3 +1,4 @@
+(example_notebooks)=
 # Example notebooks
 
 The [examples](https://github.com/williamhobbs/hefty/tree/main/examples) folder in the [hefty repository](https://github.com/williamhobbs/hefty/) contains several example Jupyter notebooks. 
