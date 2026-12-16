@@ -1,3 +1,5 @@
+<img src="docs/sphinx/_images/hefty_logo_white_rev3.png" width="400"/>
+
 # hefty
 Some (relatively) lightweight short-term **e**nergy **f**orecasting **t**ools for solar, wind, and load.
 

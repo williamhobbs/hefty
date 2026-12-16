@@ -1,3 +1,8 @@
+```{image} _images/hefty_logo_white_rev3.png
+:alt: hefty_logo_white_rev3.png
+:width: 400px
+```
+
 # hefty
 Some (relatively) lightweight short-term **e**nergy **f**orecasting **t**ools for solar, wind, and load. 
 
