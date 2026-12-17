@@ -1,6 +1,6 @@
 # Quick example
 
-Here's a quick example of getting a solar resource data forecast, assuming you have already determined the dates/times needed (see [Handling dates and times](handling_dates_and_times.md)):
+Here's a quick example of getting a solar resource data forecast using {py:func}`hefty.solar.get_solar_forecast`, assuming you have already determined the dates/times needed (see [Handling dates and times](handling_dates_and_times.md)):
 
 ```python
 from hefty.solar import get_solar_forecast

@@ -1,6 +1,6 @@
 # Handling dates and times
 
-Handling dates and times can get a bit complicated when it comes to forecasts. hefty tries to match conventions used in the Solar Forecast Arbiter[^sfa], such as "_lead time to start_" and "_run length_". However, the Arbiter uses the term "_issue time_" to represent the time that a forecast is issued/delivered, but that time is not necessarily directly relevant to NWP/MLWP outputs.
+Handling dates and times can get a bit complicated when it comes to forecasts. hefty tries to match conventions used in the Solar Forecast Arbiter[^sfa], such as "_lead time to start_" and "_run length_". However, the Arbiter uses the term "_issue time_" to represent the time that a forecast is issued/delivered, but that time is not necessarily directly relevant to NWP/MLWP outputs (but it is comparable to ``available_date``, described later).
 
 NWP/MLWP models typically have an **initialization time** (a.k.a. initialization date or datetime), which is (roughly) when the model started running, but the models can take many minutes to several hours to run and have output files posted online where hefty can access them. 
 
@@ -28,7 +28,7 @@ Hour (UTC): 00    01    02    03    04    05    06    07    08    09    10    11
                                                 06z init_date         
 ```
 
-To help with this, hefty includes a helper function in `hefty.utilities` called `adjust_forecast_datetimes`. Here's an example, similar to the illustration above, using GEFS:
+To help with this, hefty includes a helper function in {py:mod}`hefty.utilities` called {py:func}`adjust_forecast_datetimes<hefty.utilities.adjust_forecast_datetimes>`. Here's an example, similar to the illustration above, using GEFS:
 
 ```python
 from hefty.utilities import adjust_forecast_datetimes
@@ -51,18 +51,18 @@ init_date: 2026-04-23 00:00:00+00:00
 run_length: 6
 lead_time_to_start: 9
  ```
-Those outputs could then be directly passed as inputs to `hefty.solar.get_solar_forecast`. 
+Those outputs could then be directly passed as inputs to {py:func}`hefty.solar.get_solar_forecast`. 
 
-Model delays are more than just a fixed time: they can vary by lead time and by cycle time. And some cycles have different total run lengths and interval size for some models. `adjust_forecast_datetimes` adjusts for all of this for you.
+Model delays are more than just a fixed time: they can vary by lead time and by cycle time. And some cycles have different total run lengths and interval size for some models. {py:func}`hefty.utilities.adjust_forecast_datetimes` adjusts for all of this for you.
 
-Delays calculated in `adjust_forecast_datetimes` are based on experiments in this notebook [docs/forecast_model_delays.ipynb](https://github.com/williamhobbs/hefty/blob/main/docs/forecast_model_delays.ipynb) (or see this markdown version, [docs/forecast_model_delays.md](https://github.com/williamhobbs/hefty/blob/main/docs/forecast_model_delays.md)), documentation published by ECMWF, and this cool dashboard by dynamical.org, [https://dynamical.org/status/](https://dynamical.org/status/).
+Delays calculated in {py:func}`adjust_forecast_datetimes<hefty.utilities.adjust_forecast_datetimes>` are based on experiments in this notebook [docs/forecast_model_delays.ipynb](https://github.com/williamhobbs/hefty/blob/main/docs/forecast_model_delays.ipynb) (or see this markdown version, [docs/forecast_model_delays.md](https://github.com/williamhobbs/hefty/blob/main/docs/forecast_model_delays.md)), documentation published by ECMWF, and this cool dashboard by dynamical.org, [https://dynamical.org/status/](https://dynamical.org/status/).
 
 ## Output timestamps
 
 hefty defaults to hourly outputs with **center (midpoint) of interval timestamps** for outputs. This is done to ensure that solar position calculations are performed for times at the center of intervals. This is generally consistent with pvlib[^pvlib1][^pvlib2] and NREL (NLR) SAM[^sam1].
 
 ### References
-[^sfa]: https://forecastarbiter.epri.com/definitions/
-[^pvlib1]: https://pvlib-python.readthedocs.io/en/v0.16.1/gallery/irradiance-transposition/plot_interval_transposition_error.html
-[^pvlib2]: https://pvlib-python.readthedocs.io/en/v0.16.1/user_guide/modeling_topics/weather_data.html
-[^sam1]: https://samrepo.nlr.gov/help/weather_time_convention.html
+[^sfa]: [https://forecastarbiter.epri.com/definitions/](https://forecastarbiter.epri.com/definitions/)
+[^pvlib1]: [https://pvlib-python.readthedocs.io/en/v0.16.1/gallery/irradiance-transposition/plot_interval_transposition_error.html](https://pvlib-python.readthedocs.io/en/v0.16.1/gallery/irradiance-transposition/plot_interval_transposition_error.html)
+[^pvlib2]: [https://pvlib-python.readthedocs.io/en/v0.16.1/user_guide/modeling_topics/weather_data.html](https://pvlib-python.readthedocs.io/en/v0.16.1/user_guide/modeling_topics/weather_data.html)
+[^sam1]: [https://samrepo.nlr.gov/help/weather_time_convention.html](https://samrepo.nlr.gov/help/weather_time_convention.html)
