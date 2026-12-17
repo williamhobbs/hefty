@@ -93,13 +93,8 @@ favicons = [
         "href": "favicon-16x16_light.png",
         "media": "(prefers-color-scheme: light)",
     },
-    # {
-    #     "rel": "icon",
-    #     "sizes": "32x32",
-    #     "href": "favicon-dark.png",
-    #     "media": "(prefers-color-scheme: dark)",
-    # },
 ]
+
 # html_theme = 'sphinx_rtd_theme'
 html_static_path = ['_static']
 
@@ -107,7 +102,7 @@ html_static_path = ['_static']
 # of the sidebar.
 # html_logo = '_images/hefty_logo_dark_transparent_rev2.png'
 
-html_title = "hefty"
+# html_title = "hefty"
 
 # html_theme = "sphinx_book_theme"
 # html_theme_options = {
@@ -123,4 +118,4 @@ html_title = "hefty"
 autodoc_member_order = 'bysource'
 
 # -- Options for EPUB output
-epub_show_urls = 'footnote'
+# epub_show_urls = 'footnote'
