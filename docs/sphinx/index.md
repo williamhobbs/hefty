@@ -3,7 +3,7 @@
 :width: 400px
 ```
 
-# hefty
+# hefty: energy forecasting tools
 Some (relatively) lightweight short-term **e**nergy **f**orecasting **t**ools for solar, wind, and load. 
 
 This package currently includes solar and wind tools, but may expand one day to include electric load. Forecasts can be created using the following Numerical Weather Prediction (NWP) and Machine Learning Weather Prediction (MLWP) models:
