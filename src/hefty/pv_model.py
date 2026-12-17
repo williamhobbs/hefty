@@ -107,8 +107,9 @@ def model_pv_power(
         **kwargs,
 ):
     """
-    Power model for PV plants. Based a bit on
+    Power model for PV plants. Partially based on
     https://github.com/williamhobbs/2024_pvpmc_self_shade/tree/iam_and_spectrum
+    . Some parameters are defined in [1]_.
 
     Parameters
     ----------
@@ -116,7 +117,86 @@ def model_pv_power(
         timeseries weather/resource data with the same format as is returned by
         pvlib.iotools.get* functions. Index times should represent the center
         (midpoint) of intervals.
-        [long list of additional arguments defining a plant based on [1]_]
+    latitude : float
+        Latitude in decimal degrees. Positive north of equator, negative
+        to south.
+    longitude : float
+        Longitude in decimal degrees. Positive east of prime meridian,
+        negative to west.
+    mount_type : str
+        Type of mounting/racking system. Options include ``'single-axis'``
+        and ``'fixed'``.
+    gcr : float
+        Ground coverage ratio. A value denoting the ground coverage ratio of a
+        PV system with multiple rows; i.e. the ratio between the PV array
+        surface area to total ground area. A tracker system with modules 2
+        meters wide with 6 meters between the tracking axes has a gcr of
+        2/6=0.333. gcr must be <=1. [unitless]
+    nameplate_dc : float
+        DC rated capacity of the system under Standard Test Conditions (STC).
+        Typical units are kW or MW.
+    nameplate_ac : float
+        AC rated capacity of the system. Typically the inverter AC limit.
+        Units must match ``nameplate_dc`` units.
+    dc_loss_fraction : float
+        System losses as a fraction, e.g., 0.10 for 10% losses. [unitless]
+    gamma_pdc : float
+        Temperature coefficient of power, typically -0.002 to -0.005 [1/°C]
+    shade_loss_model : str
+        Shade loss model to be used. Options are ``'linear'`` (typical for
+        thin-film), ``'non-linear_simple'`` (for older crystalline silicon),
+        and ``'non-linear_simple_twin_module'`` (for twin module/half-cut 
+        cells).
+    default_site_transposition_model : str, default 'perez-driesse'
+        Transposition model to be used. Must be a valid ``'model'`` option for
+        pvlib.irradiance.get_total_irradiance.
+    backtrack : bool, default True
+        If ``mount_type`` is ``'single-axis'``, does the tracker include
+        backtracking.
+    backtrack_fraction : float, default 1
+        If ``backtrack`` is ``True``, this parameter can be used to scale
+        conventional backtracking to allow more shade if it is less than 1.
+        For example, ``backtrack_fraction`` of 0.5 would allow half of the
+        module to be shaded.
+    max_tracker_angle : float, default 60
+        Maximum tracker rotation angle relative to flat. Passed as
+        ``max_angle`` in ``pvlib.tracking.singleaxis``. [degrees]
+    axis_tilt : float, default 0
+        The tilt of the axis of rotation, same as in
+        ``pvlib.tracking.singleaxis``. [degrees]
+    axis_azimuth : float
+        A value denoting the compass direction along which the axis of
+        rotation lies. Measured in decimal degrees east of north. Same as in
+        ``pvlib.tracking.singleaxis``. [degrees]
+    fixed_tilt : float
+        If ``mount_type`` is ``'single-axis'``, tilt of the array
+        (0=horizontal). [degrees]
+    fixed_azimuth : float
+        If ``mount_type`` is ``'single-axis'``, azimuth of the array in
+        degrees east of north (e.g., North=0, West=90, South=180). [degrees]
+    n_cells_up : int
+        Number of cells going up the long axis of the module. 12 is common for
+        72 cell modules, 24 or 26 is common for twin modules with half-cut
+        cells. Not used for ``shade_loss_model`` of ``'linear'``.
+    row_side_num_mods : int
+        Number of modules on the side of each row. For example, for a typical
+        "1P" (one module in portrait" tracker, this value is 1.; for "2P"
+        tracker or fixed systems, this value is 2, etc.
+    row_height_center : float
+        Height of the center point of the row above the ground, typically in
+        meters. Must be in the same units as ``row_pitch``.
+    row_pitch : float
+        Distance between rows from a common point (e.g., front edge to front
+        edge, NOT front edge to back edge); must be in the same units as
+        ``row_height_center``.
+    collector_width : float
+        Width of a single row. Not needed if ``row_pitch`` and ``gcr`` are
+        defined. ``gcr = collector_width / row_pitch``.
+    bifacial : bool, default False
+        Are modules bifacial.
+    bifaciality_factor : float, defaul 0.8
+        Ratio of rear performance to front performance under Standard Test
+        Conditions (STC). Typicaly values are 0.65-0.95. [unitless]
     surface_tilt_timeseries : pandas.DataFrame
         (optional) custom timeseries of the angle between the panel surface and
         the earth surface, accounting for panel rotation. [degrees]
@@ -127,22 +207,22 @@ def model_pv_power(
     use_measured_poa : bool, default False
         If True, used measure POA data from ``resource_data`` (must have
         column name 'poa').
-    use_measured_temp_module: bool, default False
-        If True, use measured back of module temperature from ``resource_data``
-        (must have column name 'temp_module') in place of modeled cell
-        temperature.
-    transient_cell_temp: bool, default False
+    use_measured_temp_module : bool, default False
+        If True, use measured back of module temperature from
+        ``resource_data`` (must have column name ``'temp_module'``, with
+        values in units of °C) in place of modeled cell temperature.
+    transient_cell_temp : bool, default False
         If True, apply a 10-minute rolling average to modeled cell temperature.
         This is to account for thermal mass of modules when intervals are less
         than 10 minutes. Based on [2]_. Note that this requires uniform,
         monotonic time intervals.
-    k: numeric, optional
+    k : numeric, optional
         Irradiance correction factor, defined in [3]_. Typically positive.
         See pvlib.pvsystem.pvwatt_dc. [unitless]
-    cap_adjustment: Boolean, default False
-        If True, only apply the optional adjustment at and below 1000 Wm⁻².
+    cap_adjustment : Boolean, default False
+        If True, only apply the optional adjustment at and below 1000 W/m².
         See pvlib.pvsystem.pvwatt_dc.
-    horizon_profile: pandas.Series, optional
+    horizon_profile : pandas.Series, optional
         Horizon elevation angles, with index of horizon azimuth angles,
         consistent with 'data' output from pvlib.iotools.get_pvgis_horizon.
 
@@ -150,23 +230,23 @@ def model_pv_power(
     -------
     power_ac : pandas.Series
         AC power. Same units as ``dc_capacity_plant`` and
-        ``power_plant_ac_max`` (ideally kW).
+        ``power_plant_ac_max`` (ideally kW or MW).
     resource_data : pandas.DataFrame
         modified version of input ``resource_data`` with modeled poa, module
         temperature, and possibly other parameters added.
 
     References
     ----------
-    .. [1] `William Hobbs, pv-plant-specification-rev4.csv,
-       <https://github.com/williamhobbs/pv-plant-specifications>`_
-    .. [2] `EPRI, Jonathan Allen, Improved PV Plant Energy Production Prediction
-       (Phases 1 and 2), 2022.
-       <https://www.epri.com/research/products/000000003002018708>`_
+    .. [1] William Hobbs, `pv-plant-specification-rev6.csv`,
+       https://github.com/williamhobbs/pv-plant-specifications
+    .. [2] EPRI, Jonathan Allen, Improved PV Plant Energy Production
+       Prediction (Phases 1 and 2), 2022.
+       https://www.epri.com/research/products/000000003002018708
     .. [3] B. Marion, "Comparison of Predictive Models for Photovoltaic
        Module Performance," In Proc. 33rd IEEE Photovoltaic Specialists
        Conference (PVSC), San Diego, CA, USA, 2008, pp. 1-6,
        :doi:`10.1109/PVSC.2008.4922586`.
-       Pre-print: https://docs.nrel.gov/docs/fy08osti/42511.pdf
+       Pre-print: https://docs.nlr.gov/docs/fy08osti/42511.pdf
     """
 
     # ========================================================================
