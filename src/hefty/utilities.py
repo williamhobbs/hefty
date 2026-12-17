@@ -11,7 +11,7 @@ import os
 def get_fcast_definition(model='gfs'):
     """
     Function that returns a forecast definition dictionary for the selected
-    model.
+    model. Used in :func:`hefty.utilities.adjust_forecast_datetimes`.
 
     Parameters
     ----------
@@ -341,9 +341,12 @@ def adjust_forecast_datetimes(available_date, run_length_needed,
                               lead_time_to_start_needed, model='gfs'):
     """
     Helper function to adjust datetimes for use in
-    `hefty.utilities.model_input_formatter`.
+    :func:`hefty.utilities.model_input_formatter`. This function calculates
+    an ``init_date``, ``run_length``, and ``lead_time_to_start`` based on the
+    model and the datetime that a forecast needs to be available by.
 
-    [longer description]
+    See :doc:`Handling dates and times </user_guide/handling_dates_and_times>`
+    in the hefty documentation User Guide for a short example.
 
     Parameters
     ----------
@@ -559,10 +562,10 @@ def model_input_formatter(init_date, run_length, lead_time_to_start=0,
     """
     Helper function to format model-specific inputs for Herbie.
 
-    In the case where the user selects an invalid intitialization date, or
-    combination of init date and lead time, it tries to update the init date
-    and lead time to match a valid init date for the selected model, but this
-    hasn't been fully tested.
+        Note: In the case where the user selects an invalid intitialization
+        date, or combination of ``init_date`` and ``lead_time_to_start``, it
+        tries to update those values to match a valid ``init_date`` for the
+        selected model, but this hasn't been fully tested.
 
     Parameters
     ----------
@@ -1096,7 +1099,9 @@ def get_fcast_dataframe(
         member=None, hrrr_coarsen_window=None,
         remove_gribs=False):
     """
-    Function to return a dataframe of forecasted resource data.
+    Function to return a dataframe of forecasted resource data. This function
+    is not intended to typically be used directly, and instead is called in
+    functions like :func:`hefty.solar.get_solar_forecast`.
 
     Parameters
     ----------

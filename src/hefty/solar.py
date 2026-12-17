@@ -119,7 +119,8 @@ def get_solar_forecast(latitude, longitude, init_date, run_length,
     data : pandas.DataFrane
         Timeseries forecasted solar resource data. The index is the time at
         the center (midpoint) of the interval, unless ``hrrr_hour_middle`` is
-        ``False``.
+        ``False``. The ``point`` column corresponds to the index of the
+        latitude/longitude pair for each location.
 
     References
     ----------
@@ -758,7 +759,7 @@ def get_solar_forecast_fast(latitude, longitude, init_date, run_length,
     Get a solar resource forecast for one or several sites from one of several
     NWPs. This function uses Herbie [1]_ and pvlib [2]_. This version
     uses FastHerbie and may be about 15% faster. It currently only works
-    with a single init_date, not a list of dates like FastHerbie can use.
+    with a single ``init_date``, not a list of dates like FastHerbie can use.
 
     Parameters
     ----------
@@ -843,7 +844,8 @@ def get_solar_forecast_fast(latitude, longitude, init_date, run_length,
     data : pandas.DataFrane
         Timeseries forecasted solar resource data. The index is the time at
         the center (midpoint) of the interval, unless ``hrrr_hour_middle`` is
-        ``False``.
+        ``False``. The ``point`` column corresponds to the index of the
+        latitude/longitude pair for each location.
 
     References
     ----------
@@ -1252,7 +1254,9 @@ def get_solar_forecast_ensemble_subset(
     -------
     data : pandas.DataFrane
         Timeseries forecasted solar resource data. The index is the time at
-        the center (midpoint) of the interval.
+        the center (midpoint) of the interval. The ``point`` column
+        corresponds to the index of the latitude/longitude pair for each
+        location. The ``member`` column is the ensemble member number.
 
     References
     ----------
@@ -1623,15 +1627,17 @@ def get_solar_forecast_ensemble(latitude, longitude, init_date, run_length,
     members. Using `get_solar_forecast_ensemble_subset` may be fast for a
     small subset of ensemble members, e.g., much less that 25% of members.
     This function uses Herbie's FastHerbie [1]_ and pvlib [2]_. It currently
-    only works with a single init_date, not a list of dates like FastHerbie
-    can use. If input `get_ens_temp` is False (default), then temperature
+    only works with a single ``init_date``, not a list of dates like
+    FastHerbie can use.
+
+    If input ``get_ens_temp`` is ``False`` (default), then temperature
     data comes from the ensemble mean for GEFS, the control member for IFS
     (mean is available and could be used in the future), and the first member
     for AIFS (mean and control do not seem to be available). If
-    `get_ens_temp` is True, temperatures come from each ensemble member. If
-    `get_ens_wind` is False (default), wind speed is just a filler value of 2
-    m/s to save time. If `get_ens_wind` is True, temperatures come from each
-    ensemble member.
+    ``get_ens_temp`` is True, temperatures come from each ensemble member. If
+    ``get_ens_wind`` is False (default), wind speed is just a filler value of
+    2 m/s to save time. If ``get_ens_wind`` is True, temperatures come from
+    each ensemble member.
 
     Parameters
     ----------
@@ -1701,7 +1707,9 @@ def get_solar_forecast_ensemble(latitude, longitude, init_date, run_length,
     -------
     data : pandas.DataFrane
         Timeseries forecasted solar resource data. The index is the time at
-        the center (midpoint) of the interval.
+        the center (midpoint) of the interval. The ``point`` column
+        corresponds to the index of the latitude/longitude pair for each
+        location. The ``member`` column is the ensemble member number.
 
     References
     ----------
