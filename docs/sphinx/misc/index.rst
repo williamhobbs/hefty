@@ -1,8 +1,8 @@
 .. currentmodule:: hefty
-.. _more:
+.. _Miscellaneous:
 
 ================
-More
+Miscellaneous
 ================
 
 Notes and other supporting/background documentation. 
