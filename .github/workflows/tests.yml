@@ -32,4 +32,4 @@ jobs:
       working-directory: ./tests
       env:
         CAMS_API_KEY: ${{ secrets.CAMS_API_KEY }}
-      run: pytest --cov=.
+      run: pytest --cov=hefty
