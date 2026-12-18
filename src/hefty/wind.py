@@ -124,7 +124,7 @@ def get_wind_forecast(latitude, longitude, init_date, run_length,
     # check if init_date is top of hour
     if init_date != init_date.floor('1h'):
         raise ValueError(f'init_date must be on the hour, e.g., '
-                         f'{init_date.floor('1h')}, not {init_date}. '
+                         f'{init_date.floor("1h")}, not {init_date}. '
                          'Consider using init_date.floor("1h") or '
                          'similar')
     # hrrr parameters for models other than hrrr

@@ -7,7 +7,7 @@ name = "hefty"
 version = "0.4.1"
 description = "Some (relatively) lightweight short-term energy forecasting tools for solar, wind, and load."
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 authors = [
   { name="Will Hobbs" },
 ]
@@ -34,12 +34,12 @@ license-files = ["LICENSE*"]
 dev = [
     "pytest",
     "pytest-cov",
-    "dotenv",
+    "python-dotenv",
 ]
 
 [project.optional-dependencies]
 dynamical = [
-    "dynamical-catalog",
+    "dynamical-catalog >= 1.0.0",
     "cartopy",
 ]
 cams = [
