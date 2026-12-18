@@ -71,4 +71,6 @@ This project uses several Python packages, including pvlib, an open-source solar
 
 user_guide/index
 reference/index
+examples/index
+more/index
 ```
