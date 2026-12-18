@@ -32,6 +32,8 @@ extensions = [
 templates_path = ['_templates']
 exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 
+nb_execution_mode = "off"  # see https://myst-nb.readthedocs.io/en/latest/computation/execute.html
+
 extlinks = {
     "issue": (f"https://github.com/{github_org}/{github_repo}/issues/%s", "GH%s"),
     "pull": (f"https://github.com/{github_org}/{github_repo}/pull/%s", "GH%s"),
