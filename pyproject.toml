@@ -34,7 +34,7 @@ license-files = ["LICENSE*"]
 dev = [
     "pytest",
     "pytest-cov",
-    "dotenv",
+    "python-dotenv",
 ]
 
 [project.optional-dependencies]
