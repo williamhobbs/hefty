@@ -15,5 +15,6 @@ The `examples <https://github.com/williamhobbs/hefty/tree/main/examples>`__ fold
    cams_example
    ensemble_example
    erbs_vs_dirindex
+   wind_example
    dynamical_example
    subhourly_output_interval
