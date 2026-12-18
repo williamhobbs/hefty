@@ -39,7 +39,7 @@ dev = [
 
 [project.optional-dependencies]
 dynamical = [
-    "dynamical-catalog",
+    "dynamical-catalog >= 1.0.0",
     "cartopy",
 ]
 cams = [
